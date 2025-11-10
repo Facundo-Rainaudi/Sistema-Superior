@@ -14,6 +14,7 @@ namespace SistemaSuperior.Gestores
     internal class GestorAlumnos
     {
         //Listas
+        //--------------------------------------------------------------------------------------
         public List<Alumnos> alumnos = new List<Alumnos>();
         public List<Carreras> carreras = new List<Carreras>();
         //--------------------------------------------------------------------------------------
