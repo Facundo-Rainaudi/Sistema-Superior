@@ -22,6 +22,7 @@ namespace SistemaSuperior
         //--------------------------------------------------------------------------------------
         private void FormInscripcionAcademica_Load(object sender, EventArgs e)
         {
+            dtp_inscripcion.Value = DateTime.Today;
             //Cargamos las carreras en nuestro ComboBox
             List<Carreras> carreras = gestorAlumno.ObtenerCarreras();
             cbx_carrera.DataSource = carreras;
@@ -33,7 +34,6 @@ namespace SistemaSuperior
 
             //Conectamos los eventos 
             cbx_carrera.SelectedIndexChanged += cbx_carrera_or_anio_SelectedIndexChanged;
-            cbx_carrera.SelectedIndexChanged += (s, ev) => ActualizarAnios(); //Actualizamos los años al cambiar carrera
             cbx_anio.SelectedIndexChanged += cbx_carrera_or_anio_SelectedIndexChanged;
 
             //Cargar materias iniciales si hay selección
@@ -47,6 +47,8 @@ namespace SistemaSuperior
         //--------------------------------------------------------------------------------------
         private void cbx_carrera_or_anio_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (sender == cbx_carrera)
+                ActualizarAnios();
             ActualizarMaterias();
         }
         //--------------------------------------------------------------------------------------
@@ -118,6 +120,7 @@ namespace SistemaSuperior
             //Marcamos o desmarcamos todas las materias según el estado
             foreach (DataGridViewRow row in dgv_materias.Rows)
             {
+                if (row.IsNewRow) continue;
                 row.Cells["Seleccionar"].Value = todasSeleccionadas;
             }
 
@@ -127,6 +130,12 @@ namespace SistemaSuperior
         //--------------------------------------------------------------------------------------
         private void btn_guardarInscripcion_Click(object sender, EventArgs e)
         { 
+            if (selectedAlumnoId <= 0)
+            {
+                MessageBox.Show("No se ha seleccionado ningún alumno.", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             if (cbx_carrera.SelectedValue == null || cbx_anio.SelectedValue == null)
             {
                 MessageBox.Show("Seleccione carrera y año.", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);

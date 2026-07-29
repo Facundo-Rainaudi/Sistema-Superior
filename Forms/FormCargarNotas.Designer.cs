@@ -121,12 +121,13 @@
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
             dgv_cargarNotas.DefaultCellStyle = dataGridViewCellStyle3;
             dgv_cargarNotas.GridColor = Color.FromArgb(231, 229, 255);
-            dgv_cargarNotas.Location = new Point(42, 132);
+            dgv_cargarNotas.Location = new Point(10, 132);
             dgv_cargarNotas.Name = "dgv_cargarNotas";
             dgv_cargarNotas.RowHeadersVisible = false;
             dgv_cargarNotas.RowHeadersWidth = 51;
-            dgv_cargarNotas.Size = new Size(1100, 437);
+            dgv_cargarNotas.Size = new Size(1158, 437);
             dgv_cargarNotas.TabIndex = 31;
+            dgv_cargarNotas.CellValidating += dgv_cargarNotas_CellValidating;
             dgv_cargarNotas.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
             dgv_cargarNotas.ThemeStyle.AlternatingRowsStyle.Font = null;
             dgv_cargarNotas.ThemeStyle.AlternatingRowsStyle.ForeColor = Color.Empty;
@@ -160,7 +161,7 @@
             btn_guardarNotas.FillColor = Color.FromArgb(22, 160, 133);
             btn_guardarNotas.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btn_guardarNotas.ForeColor = Color.White;
-            btn_guardarNotas.Location = new Point(922, 593);
+            btn_guardarNotas.Location = new Point(948, 592);
             btn_guardarNotas.Name = "btn_guardarNotas";
             btn_guardarNotas.ShadowDecoration.CustomizableEdges = customizableEdges4;
             btn_guardarNotas.Size = new Size(220, 50);

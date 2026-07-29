@@ -39,6 +39,7 @@
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             btn_agregarMateria = new Guna.UI2.WinForms.Guna2Button();
+            btn_imprimir = new Guna.UI2.WinForms.Guna2Button();
             dgv_materias = new Guna.UI2.WinForms.Guna2DataGridView();
             guna2HtmlLabel2 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             txt_buscarMateria = new Guna.UI2.WinForms.Guna2TextBox();
@@ -64,6 +65,25 @@
             btn_agregarMateria.TabIndex = 27;
             btn_agregarMateria.Text = "Agregar Materia";
             btn_agregarMateria.Click += btn_agregarMateria_Click;
+            // 
+            // btn_imprimir
+            // 
+            btn_imprimir.BorderRadius = 5;
+            btn_imprimir.CustomizableEdges = customizableEdges1;
+            btn_imprimir.DisabledState.BorderColor = Color.DarkGray;
+            btn_imprimir.DisabledState.CustomBorderColor = Color.DarkGray;
+            btn_imprimir.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            btn_imprimir.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            btn_imprimir.FillColor = Color.FromArgb(108, 92, 231);
+            btn_imprimir.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btn_imprimir.ForeColor = Color.White;
+            btn_imprimir.Location = new Point(66, 61);
+            btn_imprimir.Name = "btn_imprimir";
+            btn_imprimir.ShadowDecoration.CustomizableEdges = customizableEdges2;
+            btn_imprimir.Size = new Size(104, 52);
+            btn_imprimir.TabIndex = 30;
+            btn_imprimir.Text = "Imprimir";
+            btn_imprimir.Click += btn_imprimir_Click;
             // 
             // dgv_materias
             // 
@@ -150,7 +170,7 @@
             txt_buscarMateria.PlaceholderText = "Buscar materia";
             txt_buscarMateria.SelectedText = "";
             txt_buscarMateria.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            txt_buscarMateria.Size = new Size(449, 52);
+            txt_buscarMateria.Size = new Size(461, 52);
             txt_buscarMateria.TabIndex = 23;
             txt_buscarMateria.TextChanged += txt_buscarMateria_TextChanged;
             // 
@@ -177,6 +197,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(btn_imprimir);
             Controls.Add(btn_cargarNotas);
             Controls.Add(btn_agregarMateria);
             Controls.Add(dgv_materias);
@@ -197,5 +218,6 @@
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel2;
         private Guna.UI2.WinForms.Guna2TextBox txt_buscarMateria;
         private Guna.UI2.WinForms.Guna2Button btn_cargarNotas;
+        private Guna.UI2.WinForms.Guna2Button btn_imprimir;
     }
 }

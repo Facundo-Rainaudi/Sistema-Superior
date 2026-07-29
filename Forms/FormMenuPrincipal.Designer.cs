@@ -135,6 +135,7 @@
             guna2Button1.TabIndex = 17;
             guna2Button1.Text = "Menú";
             guna2Button1.TextAlign = HorizontalAlignment.Left;
+            guna2Button1.Click += btn_menu_Click;
             // 
             // btn_examenes
             // 

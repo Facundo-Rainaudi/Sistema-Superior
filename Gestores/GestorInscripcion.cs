@@ -121,23 +121,22 @@ namespace SistemaSuperior.Gestores
 
                             foreach (var n in notas)
                             {
-                                if (n.IdInscripcion <= 0) continue; //Saltamos si no encuenta el Id_inscripcion válido
+                                if (n.IdInscripcion <= 0) continue;
 
-                                //Asignamos valores a los parámetros, manejando nullables
-                                cmd.Parameters["@pp"].Value = !string.IsNullOrEmpty(n.Parcial1) ? (object)decimal.Parse(n.Parcial1) : DBNull.Value; 
-                                cmd.Parameters["@sp"].Value = !string.IsNullOrEmpty(n.Parcial2) ? (object)decimal.Parse(n.Parcial2) : DBNull.Value;
-                                cmd.Parameters["@tp"].Value = !string.IsNullOrEmpty(n.Parcial3) ? (object)decimal.Parse(n.Parcial3) : DBNull.Value;
-                                cmd.Parameters["@iefi"].Value = !string.IsNullOrEmpty(n.IEFI) ? (object)decimal.Parse(n.IEFI) : DBNull.Value;
-                                cmd.Parameters["@r1"].Value = !string.IsNullOrEmpty(n.Recup1) ? (object)decimal.Parse(n.Recup1) : DBNull.Value;
-                                cmd.Parameters["@r2"].Value = !string.IsNullOrEmpty(n.Recup2) ? (object)decimal.Parse(n.Recup2) : DBNull.Value;
-                                cmd.Parameters["@final"].Value = !string.IsNullOrEmpty(n.NotaFinal) ? (object)decimal.Parse(n.NotaFinal) : DBNull.Value;
+                                cmd.Parameters["@pp"].Value = AsignarNota(n.Parcial1);
+                                cmd.Parameters["@sp"].Value = AsignarNota(n.Parcial2);
+                                cmd.Parameters["@tp"].Value = AsignarNota(n.Parcial3);
+                                cmd.Parameters["@iefi"].Value = AsignarNota(n.IEFI);
+                                cmd.Parameters["@r1"].Value = AsignarNota(n.Recup1);
+                                cmd.Parameters["@r2"].Value = AsignarNota(n.Recup2);
+                                cmd.Parameters["@final"].Value = AsignarNota(n.NotaFinal);
                                 cmd.Parameters["@idInscripcion"].Value = n.IdInscripcion;
 
                                 cmd.ExecuteNonQuery();
                             }
 
-                            transaction.Commit(); //Confirmamos la transacción si todo salió bien
-                            return true; 
+                            transaction.Commit();
+                            return true;
                         }
                     }
                 }
@@ -147,6 +146,14 @@ namespace SistemaSuperior.Gestores
                 MessageBox.Show($"Error al guardar notas: {ex.Message}", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
+        }
+
+        private static object AsignarNota(string valor)
+        {
+            if (string.IsNullOrEmpty(valor)) return DBNull.Value;
+            if (decimal.TryParse(valor, out decimal nota))
+                return nota;
+            return DBNull.Value;
         }
         /*
          * En el metodo "GuardarNotasDetalles", utilizamos dos técnicas importantes para manejar valores nulos al actualizar las notas en la base de datos:

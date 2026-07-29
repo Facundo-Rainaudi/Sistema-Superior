@@ -28,15 +28,16 @@
         /// </summary>
         private void InitializeComponent()
         {
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UC_alumnos));
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges8 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             btn_agregarAlumno = new Guna.UI2.WinForms.Guna2Button();
+            btn_imprimir = new Guna.UI2.WinForms.Guna2Button();
             dgv_alumnos = new Guna.UI2.WinForms.Guna2DataGridView();
             guna2HtmlLabel2 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             txt_buscarAlumno = new Guna.UI2.WinForms.Guna2TextBox();
@@ -46,7 +47,7 @@
             // btn_agregarAlumno
             // 
             btn_agregarAlumno.BorderRadius = 5;
-            btn_agregarAlumno.CustomizableEdges = customizableEdges1;
+            btn_agregarAlumno.CustomizableEdges = customizableEdges5;
             btn_agregarAlumno.DisabledState.BorderColor = Color.DarkGray;
             btn_agregarAlumno.DisabledState.CustomBorderColor = Color.DarkGray;
             btn_agregarAlumno.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -54,37 +55,56 @@
             btn_agregarAlumno.FillColor = Color.RoyalBlue;
             btn_agregarAlumno.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btn_agregarAlumno.ForeColor = Color.White;
-            btn_agregarAlumno.Location = new Point(794, 66);
+            btn_agregarAlumno.Location = new Point(812, 66);
             btn_agregarAlumno.Name = "btn_agregarAlumno";
-            btn_agregarAlumno.ShadowDecoration.CustomizableEdges = customizableEdges2;
+            btn_agregarAlumno.ShadowDecoration.CustomizableEdges = customizableEdges6;
             btn_agregarAlumno.Size = new Size(161, 52);
             btn_agregarAlumno.TabIndex = 22;
             btn_agregarAlumno.Text = "Agregar Alumno";
             btn_agregarAlumno.Click += btn_agregarAlumno_Click;
             // 
+            // btn_imprimir
+            // 
+            btn_imprimir.BorderRadius = 5;
+            btn_imprimir.CustomizableEdges = customizableEdges5;
+            btn_imprimir.DisabledState.BorderColor = Color.DarkGray;
+            btn_imprimir.DisabledState.CustomBorderColor = Color.DarkGray;
+            btn_imprimir.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            btn_imprimir.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            btn_imprimir.FillColor = Color.RoyalBlue;
+            btn_imprimir.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btn_imprimir.ForeColor = Color.White;
+            btn_imprimir.Location = new Point(701, 66);
+            btn_imprimir.Name = "btn_imprimir";
+            btn_imprimir.ShadowDecoration.CustomizableEdges = customizableEdges6;
+            btn_imprimir.Size = new Size(105, 52);
+            btn_imprimir.TabIndex = 23;
+            btn_imprimir.Text = "Imprimir";
+            btn_imprimir.Click += btn_imprimir_Click;
+            // 
             // dgv_alumnos
             // 
-            dataGridViewCellStyle1.BackColor = Color.Silver;
-            dgv_alumnos.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle4.BackColor = Color.Silver;
+            dgv_alumnos.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
             dgv_alumnos.BackgroundColor = Color.Gainsboro;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(25, 118, 210);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle2.ForeColor = Color.White;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            dgv_alumnos.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = Color.FromArgb(25, 118, 210);
+            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle5.ForeColor = Color.White;
+            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
+            dgv_alumnos.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             dgv_alumnos.ColumnHeadersHeight = 36;
             dgv_alumnos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle3.ForeColor = Color.FromArgb(71, 69, 94);
-            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(231, 229, 255);
-            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(71, 69, 94);
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            dgv_alumnos.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = Color.White;
+            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle6.ForeColor = Color.FromArgb(71, 69, 94);
+            dataGridViewCellStyle6.SelectionBackColor = Color.FromArgb(231, 229, 255);
+            dataGridViewCellStyle6.SelectionForeColor = Color.FromArgb(71, 69, 94);
+            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
+            dgv_alumnos.DefaultCellStyle = dataGridViewCellStyle6;
             dgv_alumnos.GridColor = Color.FromArgb(231, 229, 255);
             dgv_alumnos.Location = new Point(3, 131);
             dgv_alumnos.Name = "dgv_alumnos";
@@ -128,7 +148,7 @@
             // 
             txt_buscarAlumno.BorderColor = Color.DimGray;
             txt_buscarAlumno.BorderRadius = 5;
-            txt_buscarAlumno.CustomizableEdges = customizableEdges3;
+            txt_buscarAlumno.CustomizableEdges = customizableEdges7;
             txt_buscarAlumno.DefaultText = "";
             txt_buscarAlumno.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             txt_buscarAlumno.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -140,14 +160,14 @@
             txt_buscarAlumno.ForeColor = Color.DimGray;
             txt_buscarAlumno.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
             txt_buscarAlumno.IconLeft = (Image)resources.GetObject("txt_buscarAlumno.IconLeft");
-            txt_buscarAlumno.Location = new Point(232, 66);
+            txt_buscarAlumno.Location = new Point(179, 66);
             txt_buscarAlumno.Margin = new Padding(3, 4, 3, 4);
             txt_buscarAlumno.Name = "txt_buscarAlumno";
             txt_buscarAlumno.PlaceholderForeColor = Color.DimGray;
             txt_buscarAlumno.PlaceholderText = "Buscar alumno";
             txt_buscarAlumno.SelectedText = "";
-            txt_buscarAlumno.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            txt_buscarAlumno.Size = new Size(499, 52);
+            txt_buscarAlumno.ShadowDecoration.CustomizableEdges = customizableEdges8;
+            txt_buscarAlumno.Size = new Size(516, 52);
             txt_buscarAlumno.TabIndex = 18;
             txt_buscarAlumno.TextChanged += txt_buscarAlumno_TextChanged;
             // 
@@ -156,6 +176,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
+            Controls.Add(btn_imprimir);
             Controls.Add(btn_agregarAlumno);
             Controls.Add(dgv_alumnos);
             Controls.Add(guna2HtmlLabel2);
@@ -170,6 +191,7 @@
 
         #endregion
         private Guna.UI2.WinForms.Guna2Button btn_agregarAlumno;
+        private Guna.UI2.WinForms.Guna2Button btn_imprimir;
         private Guna.UI2.WinForms.Guna2DataGridView dgv_alumnos;
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel2;
         private Guna.UI2.WinForms.Guna2TextBox txt_buscarAlumno;

@@ -12,27 +12,23 @@ namespace SistemaSuperior.Gestores
         //Metodos
         public bool ValidarInicioSesion(string usuario, string contrasena)
         {
-            MySqlConnection conexion = GestorBD.conectar(); //Conectamos a la base de datos
             try
             {
-                string consulta = "SELECT COUNT(*) FROM administradores WHERE Usuario = @usuario AND Contrasenia = @contrasenia";
+                using (MySqlConnection conexion = GestorBD.conectar())
+                using (MySqlCommand comandoSQL = new MySqlCommand(
+                    "SELECT COUNT(*) FROM administradores WHERE BINARY Usuario = @usuario AND BINARY Contrasenia = @contrasenia", conexion))
+                {
+                    comandoSQL.Parameters.AddWithValue("@usuario", usuario);
+                    comandoSQL.Parameters.AddWithValue("@contrasenia", contrasena);
 
-                MySqlCommand comandoSQL = new MySqlCommand(consulta, conexion);
-                comandoSQL.Parameters.AddWithValue("@usuario", usuario); //Añadimos el parámetro de usuario
-                comandoSQL.Parameters.AddWithValue("@contrasenia", contrasena); //Añadimos el parámetro de contraseña
-
-                int count = Convert.ToInt32(comandoSQL.ExecuteScalar()); //Ejecutamos la consulta y obtenemos el número de filas que coinciden
-
-                return count > 0;
+                    int count = Convert.ToInt32(comandoSQL.ExecuteScalar());
+                    return count > 0;
+                }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al validar inicio de sesión" + ex.Message, "Error");
-                return false; //Retornamos false en caso de error
-            }
-            finally
-            {
-                conexion.Close(); //Cerramos la conexión
+                MessageBox.Show("Error al validar inicio de sesión: " + ex.Message, "Error");
+                return false;
             }
         }
     }

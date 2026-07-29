@@ -43,14 +43,12 @@ namespace SistemaSuperior.Gestores
         {
             alumnos.Clear(); // Limpiamos la lista antes de llenarla nuevamente
 
-            MySqlConnection conexion = GestorBD.conectar(); //Conectamos a la base de datos
-
             //Realizamos la consulta SQL para obtener los alumnos
             string consulta = "SELECT Id_alumno, Nombre, Apellido, DNI, Genero, Domicilio, Celular, CP, Legajo, Fecha_ingreso, Email FROM Alumnos";
 
+            using (MySqlConnection conexion = GestorBD.conectar()) //Conectamos a la base de datos
             using (MySqlCommand cmd = new MySqlCommand(consulta, conexion)) //Creamos el comando SQL
-            {
-                using (MySqlDataReader reader = cmd.ExecuteReader()) //Ejecutamos el comando y obtenemos el lector de datos
+            using (MySqlDataReader reader = cmd.ExecuteReader()) //Ejecutamos el comando y obtenemos el lector de datos
                 {
                     while (reader.Read()) //Leemos los datos fila por fila
                     {
@@ -71,43 +69,35 @@ namespace SistemaSuperior.Gestores
                         alumnos.Add(alumno); //Agregamos el alumno a la lista
                     }
                 }
-            }
             return alumnos; //Devolvemos la lista de alumnos
         }
         //--------------------------------------------------------------------------------------
         public void AgregarAlumnos(string dni, string genero, string nombre, string apellido, string celular, string domicilio, string codigoPostal, string legajo, string fechaIngreso, string email)
         {
-            try
-            {
-                //Realizamos la consulta SQL para insertar un nuevo alumno
-                string consulta = "INSERT INTO Alumnos (DNI, Genero, Nombre, Apellido, Celular, Domicilio, CP, Legajo, Fecha_ingreso, Email) " +
-                    "VALUES (@dni, @genero, @nombre, @apellido, @celular, @domicilio, @cp, @legajo, @fecha_ingreso, @email)";
+            //Realizamos la consulta SQL para insertar un nuevo alumno
+            string consulta = "INSERT INTO Alumnos (DNI, Genero, Nombre, Apellido, Celular, Domicilio, CP, Legajo, Fecha_ingreso, Email) " +
+                "VALUES (@dni, @genero, @nombre, @apellido, @celular, @domicilio, @cp, @legajo, @fecha_ingreso, @email)";
 
-                using (MySqlConnection conexion = GestorBD.conectar())
+            using (MySqlConnection conexion = GestorBD.conectar())
+            {
+                using (MySqlCommand comandoSQL = new MySqlCommand(consulta, conexion))
                 {
-                    using (MySqlCommand comandoSQL = new MySqlCommand(consulta, conexion))
-                    {
-                        comandoSQL.Parameters.AddWithValue("@dni", dni);
-                        comandoSQL.Parameters.AddWithValue("@genero", genero);
-                        comandoSQL.Parameters.AddWithValue("@nombre", nombre);
-                        comandoSQL.Parameters.AddWithValue("@apellido", apellido);
-                        comandoSQL.Parameters.AddWithValue("@celular", celular);
-                        comandoSQL.Parameters.AddWithValue("@domicilio", domicilio);
-                        comandoSQL.Parameters.AddWithValue("@cp", codigoPostal);
-                        comandoSQL.Parameters.AddWithValue("@legajo", legajo);
-                        comandoSQL.Parameters.AddWithValue("@fecha_ingreso", fechaIngreso);
-                        comandoSQL.Parameters.AddWithValue("@email", email);
+                    comandoSQL.Parameters.AddWithValue("@dni", dni);
+                    comandoSQL.Parameters.AddWithValue("@genero", genero);
+                    comandoSQL.Parameters.AddWithValue("@nombre", nombre);
+                    comandoSQL.Parameters.AddWithValue("@apellido", apellido);
+                    comandoSQL.Parameters.AddWithValue("@celular", celular);
+                    comandoSQL.Parameters.AddWithValue("@domicilio", domicilio);
+                    comandoSQL.Parameters.AddWithValue("@cp", codigoPostal);
+                    comandoSQL.Parameters.AddWithValue("@legajo", legajo);
+                    comandoSQL.Parameters.AddWithValue("@fecha_ingreso", fechaIngreso);
+                    comandoSQL.Parameters.AddWithValue("@email", email);
 
-                        comandoSQL.ExecuteNonQuery(); //Ejecutamos la consulta
-                    }
+                    comandoSQL.ExecuteNonQuery(); //Ejecutamos la consulta
                 }
-                
-                MessageBox.Show("Alumno agregado correctamente", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Information); //Mostramos un msj si se agrego correctamente
             }
-            catch(Exception ex)
-            {
-                MessageBox.Show($"Error al agregar alumno: {ex.Message}", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+
+            MessageBox.Show("Alumno agregado correctamente", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Information); //Mostramos un msj si se agrego correctamente
         }
         //--------------------------------------------------------------------------------------
         public Alumnos ObtenerAlumnoPorId(int idAlumno)
@@ -265,7 +255,7 @@ namespace SistemaSuperior.Gestores
             DataTable materias = new DataTable(); //Creamos el DataTable para almacenar las materias
 
             //Realizamos la consulta SQL para obtener las materias por carrera y año
-            string consulta = "SELECT Id_materia, Nombre, Año, Duración FROM Materias WHERE Id_carrera = @idCarrera AND Año = @anio";
+            string consulta = "SELECT Id_materia, Nombre, Año, Duracion FROM Materias WHERE Id_carrera = @idCarrera AND Año = @anio";
 
             using (MySqlConnection conexion = GestorBD.conectar()) //Conectamos a la base de datos
             {
@@ -430,6 +420,37 @@ namespace SistemaSuperior.Gestores
             }
 
             return historial;
+        }
+        //--------------------------------------------------------------------------------------
+        public int ContarAlumnos()
+        {
+            try
+            {
+                using (MySqlConnection conexion = GestorBD.conectar())
+                {
+                    using (MySqlCommand cmd = new MySqlCommand("SELECT COUNT(*) FROM Alumnos", conexion))
+                    {
+                        return Convert.ToInt32(cmd.ExecuteScalar());
+                    }
+                }
+            }
+            catch (Exception ex) { MessageBox.Show($"Error al contar alumnos: {ex.Message}", "Error"); return 0; }
+        }
+        //--------------------------------------------------------------------------------------
+        public void EliminarAlumno(int idAlumno)
+        {
+            try
+            {
+                using (MySqlConnection conexion = GestorBD.conectar())
+                {
+                    using (MySqlCommand cmd = new MySqlCommand("DELETE FROM Alumnos WHERE Id_alumno = @id", conexion))
+                    {
+                        cmd.Parameters.AddWithValue("@id", idAlumno);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex) { MessageBox.Show($"Error al eliminar alumno: {ex.Message}", "Error"); }
         }
         //--------------------------------------------------------------------------------------
     }

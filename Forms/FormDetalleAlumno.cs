@@ -25,6 +25,7 @@ namespace SistemaSuperior
             InitializeComponent();
 
             this.alumno = alumno; //Asignamos el alumno recibido al campo de la clase
+            dtp_ingreso.Value = DateTime.Today;
             MostrarDatos(); //Mostramos los datos del alumno en los controles del formulario
         }
         //--------------------------------------------------------------------------------------
@@ -44,7 +45,11 @@ namespace SistemaSuperior
             txt_celular.Text = alumno.Celular;
             txt_cp.Text = alumno.CP;
             txt_legajo.Text = alumno.Legajo;
-            dtp_ingreso.Text = alumno.FechaIngreso;
+            if (!string.IsNullOrEmpty(alumno.FechaIngreso))
+            {
+                if (DateTime.TryParse(alumno.FechaIngreso, out DateTime fecha))
+                    dtp_ingreso.Value = fecha;
+            }
             txt_email.Text = alumno.Email;
         }
         //--------------------------------------------------------------------------------------
@@ -90,10 +95,53 @@ namespace SistemaSuperior
             string fechaIngreso = dtp_ingreso.Value.ToString("yyyy-MM-dd");
             string email = txt_email.Text;
 
+            //Validaciones
+            if (string.IsNullOrWhiteSpace(nombre))
+            {
+                MessageBox.Show("El campo NOMBRE no puede estar vacío.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(apellido))
+            {
+                MessageBox.Show("El campo APELLIDO no puede estar vacío.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(dni))
+            {
+                MessageBox.Show("El campo DNI no puede estar vacío.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            if (!int.TryParse(dni, out _) || dni.Length < 7 || dni.Length > 8)
+            {
+                MessageBox.Show("El campo DNI debe ser un número de 7 u 8 dígitos.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            if (!string.IsNullOrWhiteSpace(legajo) && !int.TryParse(legajo, out _))
+            {
+                MessageBox.Show("El campo LEGAJO debe ser un número entero.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(celular))
+            {
+                MessageBox.Show("El campo CELULAR no puede estar vacío.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            if (!long.TryParse(celular, out _) || celular.Length != 10)
+            {
+                MessageBox.Show("El campo CELULAR debe ser un número de 10 dígitos.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            if (!string.IsNullOrWhiteSpace(email) && !email.Contains("@"))
+            {
+                MessageBox.Show("El campo EMAIL no tiene un formato válido.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
             //Agregamos el parámetro id (alumno.Id) como primer argumento requerido por el método
             gestorAlumnos.ModificarAlumnos(alumno.Id, dni, genero, nombre, apellido, celular, domicilio, codigoPostal, legajo, fechaIngreso, email);
 
             alumnosModificados?.Invoke(); //Disparamos el evento para notificar que los alumnos han sido modificados
+            this.Close();
         }
         //
         private void btn_datosCarrera_Click(object sender, EventArgs e)

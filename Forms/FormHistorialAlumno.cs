@@ -9,14 +9,16 @@ namespace SistemaSuperior
 {
     public partial class FormHistorialAlumno : Form
     {
+        //--------------------------------------------------------------------------------------
         private Alumnos alumno;
         private GestorAlumnos gestorAlumnos = new GestorAlumnos();
-
+        //--------------------------------------------------------------------------------------
         public FormHistorialAlumno(Alumnos alumno)
         {
             InitializeComponent();
-            this.alumno = alumno;
+            this.alumno = alumno ?? throw new ArgumentNullException(nameof(alumno));
         }
+        //--------------------------------------------------------------------------------------
         private void FormHistorialAlumno_Load(object sender, EventArgs e)
         {
             MostrarDatosAlumno();
@@ -27,6 +29,7 @@ namespace SistemaSuperior
             dgv_materias.CellBorderStyle = DataGridViewCellBorderStyle.None;
             dgv_materias.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
         }
+        //--------------------------------------------------------------------------------------
         private void MostrarDatosAlumno()
         {
             lbl_legajo.Text = alumno.Legajo;
@@ -34,6 +37,7 @@ namespace SistemaSuperior
             lbl_apellido.Text = alumno.Apellido;
             lbl_dni.Text = alumno.Dni;
         }
+        //--------------------------------------------------------------------------------------
         private void MostrarDatosCarrera()
         {
             dgv_materias.AutoGenerateColumns = true; //Permitimos que el DataGridView genere columnas automáticamente
@@ -81,7 +85,7 @@ namespace SistemaSuperior
                 //Rellenamos los labels con la primera fila (nombre y código de la carrera)
                 lbl_carrera.Text = dtHistorial.Columns.Contains("Carrera") ? dtHistorial.Rows[0]["Carrera"]?.ToString() ?? "" : "";
                 lbl_codigo.Text = dtHistorial.Columns.Contains("Codigo") ? dtHistorial.Rows[0]["Codigo"]?.ToString() ?? "" : "";
-                lbl_fechaIngreso.Text = alumno.FechaIngreso.Split(' ')[0];
+                lbl_fechaIngreso.Text = alumno.FechaIngreso?.Split(' ')[0] ?? "";
             }
             else
             {
@@ -91,5 +95,6 @@ namespace SistemaSuperior
                 lbl_fechaIngreso.Text = alumno.FechaIngreso;
             }
         }
+        //--------------------------------------------------------------------------------------
     }
 }

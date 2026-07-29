@@ -44,6 +44,28 @@ namespace SistemaSuperior
             {
                 dgv_cargarNotas.Columns["Id_inscripcion"].Visible = false;
             }
+
+            //Renombramos el nombre de cada columna (ajusta según los nombres reales de tus columnas)
+            var nombresColumnas = new System.Collections.Generic.Dictionary<string, string>
+                {
+                    {"PrimerParcial", "1er P."},
+                    {"SegundoParcial", "2do P."},
+                    {"TercerParcial", "3er P."},
+                    {"IEFI", "IEFI"},
+                    {"PrimerRecuperatorio", "1er R."},
+                    {"SegundoRecuperatorio", "2do R."},
+                    {"NotaFinal", "Nota final"}
+                };
+
+            foreach (var kvp in nombresColumnas)
+            {
+                if (dgv_cargarNotas.Columns.Contains(kvp.Key))
+                {
+                    dgv_cargarNotas.Columns[kvp.Key].HeaderText = kvp.Value;
+                    // Mostrar texto cuando el valor sea NULL
+                    //dgv_materias.Columns[kvp.Key].DefaultCellStyle.NullValue = "Sin nota";
+                }
+            }
         }
         //--------------------------------------------------------------------------------------
         private void btn_guardarNotas_Click(object sender, EventArgs e)
@@ -137,23 +159,86 @@ namespace SistemaSuperior
         //--------------------------------------------------------------------------------------
         private void txt_buscarAlumno_TextChanged(object sender, EventArgs e)
         {
-            string texto = txt_buscarAlumno.Text ?? string.Empty; //Obtenemos el texto del "txt_buscarAlumno", manejando null
+            string texto = txt_buscarAlumno.Text ?? string.Empty;
 
-            //Solo filtramos las filas que ya están cargadas en el "dgv_cargarNotas"
             if (dgv_cargarNotas.DataSource is not DataTable dt) return;
 
-            var dv = dt.DefaultView; //Obtenemos la vista por defecto del DataTable
+            var dv = dt.DefaultView;
             if (string.IsNullOrWhiteSpace(texto))
             {
-                dv.RowFilter = string.Empty; //Mostramos todo
+                dv.RowFilter = string.Empty;
                 return;
             }
 
-            // Escapar comillas simples para evitar errores en RowFilter
-            var esc = texto.Replace("'", "''");
+            // Escapar comillas simples y caracteres comodín para RowFilter
+            var esc = texto.Replace("'", "''").Replace("%", "[%]").Replace("_", "[_]");
 
-            // Filtrar por DNI, Nombre o Apellido dentro de la tabla ya cargada
-            dv.RowFilter = $"((DNI, 'System.String') LIKE '%{esc}%') OR (Nombre LIKE '%{esc}%') OR (Apellido LIKE '%{esc}%')";
+            var filtros = new System.Collections.Generic.List<string>();
+
+            if (dt.Columns.Contains("DNI"))
+            {
+                var col = dt.Columns["DNI"];
+                // Si la columna ya es string, no hace falta Convert; si no, usar Convert()
+                if (col.DataType == typeof(string))
+                {
+                    filtros.Add($"DNI LIKE '%{esc}%'");
+                }
+                else
+                {
+                    filtros.Add($"Convert(DNI, 'System.String') LIKE '%{esc}%'");
+                }
+            }
+
+            if (dt.Columns.Contains("Nombre"))
+            {
+                filtros.Add($"Nombre LIKE '%{esc}%'");
+            }
+
+            if (dt.Columns.Contains("Apellido"))
+            {
+                filtros.Add($"Apellido LIKE '%{esc}%'");
+            }
+
+            dv.RowFilter = filtros.Count > 0 ? string.Join(" OR ", filtros) : string.Empty;
+        }
+        //--------------------------------------------------------------------------------------
+        private void dgv_cargarNotas_CellValidating(object sender, DataGridViewCellValidatingEventArgs e)
+        {
+            if (e.ColumnIndex < 0 || e.RowIndex < 0) return;
+
+            //Columnas que contienen notas
+            string[] columnasNotas = { "PrimerParcial", "SegundoParcial", "TercerParcial", "IEFI", "PrimerRecuperatorio", "SegundoRecuperatorio", "NotaFinal" };
+
+            string nombreColumna = dgv_cargarNotas.Columns[e.ColumnIndex].Name;
+
+            if (!columnasNotas.Contains(nombreColumna)) return;
+
+            string valorCelda = e.FormattedValue?.ToString()?.Trim() ?? string.Empty;
+
+            //Permitir celdas vacías (null/nota no cargada)
+            if (string.IsNullOrEmpty(valorCelda)) return;
+
+            if (valorCelda.Contains("."))
+            {
+                MessageBox.Show("Las notas con decimales deben ir con ',' (ej: 7,25).", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                e.Cancel = true;
+                return;
+            }
+
+            if (!decimal.TryParse(valorCelda, out decimal nota))
+            {
+                MessageBox.Show("Ingrese un valor numérico válido para la nota.", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                e.Cancel = true;
+                return;
+            }
+
+            //Validar rango 0-10
+            if (nota < 0 || nota > 10)
+            {
+                MessageBox.Show("La nota debe estar entre 0 y 10.", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                e.Cancel = true;
+                return;
+            }
         }
         //--------------------------------------------------------------------------------------
     }

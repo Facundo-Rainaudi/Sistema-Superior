@@ -20,6 +20,7 @@ namespace SistemaSuperior
         public FormCargarAlumno()
         {
             InitializeComponent();
+            dtp_ingreso.Value = DateTime.Today;
         }
         //--------------------------------------------------------------------------------------
         private void guna2GroupBox1_Click(object sender, EventArgs e)
@@ -60,18 +61,51 @@ namespace SistemaSuperior
                 MessageBox.Show("El campo DNI no puede estar vacío.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
+            if (!int.TryParse(dni, out _) || dni.Length < 7 || dni.Length > 8)
+            {
+                MessageBox.Show("El campo DNI debe ser un número de 7 u 8 dígitos.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(legajo))
+            {
+                MessageBox.Show("El campo LEGAJO no puede estar vacío.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            if (!int.TryParse(legajo, out _))
+            {
+                MessageBox.Show("El campo LEGAJO debe ser un número entero.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(celular))
+            {
+                MessageBox.Show("El campo CELULAR no puede estar vacío.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            if (!long.TryParse(celular, out _) || celular.Length != 10)
+            {
+                MessageBox.Show("El campo CELULAR debe ser un número de 10 dígitos.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            if (!string.IsNullOrWhiteSpace(correo) && !correo.Contains("@"))
+            {
+                MessageBox.Show("El campo EMAIL no tiene un formato válido.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
             try
             {
                 gestorAlumnos.AgregarAlumnos(dni, genero, nombre, apellido, celular, domicilio, codigoPostal, legajo, fechaIngreso, correo);
 
-                // Notificar éxito al llamador de forma simple
                 this.DialogResult = DialogResult.OK;
                 this.Close();
             }
+            catch (MySql.Data.MySqlClient.MySqlException)
+            {
+                MessageBox.Show("No se puede agregar el alumno. El DNI ingresado ya se encuentra registrado.", "DNI duplicado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error al guardar el alumno: {ex.Message}", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error al guardar el alumno: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         //--------------------------------------------------------------------------------------

@@ -37,6 +37,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UC_docentes));
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             btn_agregarDocente = new Guna.UI2.WinForms.Guna2Button();
+            btn_imprimir = new Guna.UI2.WinForms.Guna2Button();
             dgv_docentes = new Guna.UI2.WinForms.Guna2DataGridView();
             guna2HtmlLabel2 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             txt_buscarDocente = new Guna.UI2.WinForms.Guna2TextBox();
@@ -54,13 +55,32 @@
             btn_agregarDocente.FillColor = Color.FromArgb(22, 160, 133);
             btn_agregarDocente.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btn_agregarDocente.ForeColor = Color.White;
-            btn_agregarDocente.Location = new Point(762, 61);
+            btn_agregarDocente.Location = new Point(826, 61);
             btn_agregarDocente.Name = "btn_agregarDocente";
             btn_agregarDocente.ShadowDecoration.CustomizableEdges = customizableEdges2;
             btn_agregarDocente.Size = new Size(161, 52);
             btn_agregarDocente.TabIndex = 27;
             btn_agregarDocente.Text = "Agregar Docente";
             btn_agregarDocente.Click += btn_agregarDocente_Click;
+            // 
+            // btn_imprimir
+            // 
+            btn_imprimir.BorderRadius = 5;
+            btn_imprimir.CustomizableEdges = customizableEdges1;
+            btn_imprimir.DisabledState.BorderColor = Color.DarkGray;
+            btn_imprimir.DisabledState.CustomBorderColor = Color.DarkGray;
+            btn_imprimir.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            btn_imprimir.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            btn_imprimir.FillColor = Color.FromArgb(22, 160, 133);
+            btn_imprimir.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btn_imprimir.ForeColor = Color.White;
+            btn_imprimir.Location = new Point(716, 61);
+            btn_imprimir.Name = "btn_imprimir";
+            btn_imprimir.ShadowDecoration.CustomizableEdges = customizableEdges2;
+            btn_imprimir.Size = new Size(104, 52);
+            btn_imprimir.TabIndex = 28;
+            btn_imprimir.Text = "Imprimir";
+            btn_imprimir.Click += btn_imprimir_Click;
             // 
             // dgv_docentes
             // 
@@ -140,14 +160,14 @@
             txt_buscarDocente.ForeColor = Color.DimGray;
             txt_buscarDocente.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
             txt_buscarDocente.IconLeft = (Image)resources.GetObject("txt_buscarDocente.IconLeft");
-            txt_buscarDocente.Location = new Point(232, 61);
+            txt_buscarDocente.Location = new Point(228, 61);
             txt_buscarDocente.Margin = new Padding(3, 4, 3, 4);
             txt_buscarDocente.Name = "txt_buscarDocente";
             txt_buscarDocente.PlaceholderForeColor = Color.DimGray;
             txt_buscarDocente.PlaceholderText = "Buscar docente";
             txt_buscarDocente.SelectedText = "";
             txt_buscarDocente.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            txt_buscarDocente.Size = new Size(449, 52);
+            txt_buscarDocente.Size = new Size(482, 52);
             txt_buscarDocente.TabIndex = 23;
             txt_buscarDocente.TextChanged += txt_buscarDocente_TextChanged;
             // 
@@ -155,6 +175,8 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.White;
+            Controls.Add(btn_imprimir);
             Controls.Add(btn_agregarDocente);
             Controls.Add(dgv_docentes);
             Controls.Add(guna2HtmlLabel2);
@@ -170,6 +192,7 @@
         #endregion
 
         private Guna.UI2.WinForms.Guna2Button btn_agregarDocente;
+        private Guna.UI2.WinForms.Guna2Button btn_imprimir;
         private Guna.UI2.WinForms.Guna2DataGridView dgv_docentes;
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel2;
         private Guna.UI2.WinForms.Guna2TextBox txt_buscarDocente;

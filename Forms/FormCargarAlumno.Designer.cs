@@ -91,6 +91,7 @@
             // cbx_genero
             // 
             cbx_genero.BackColor = Color.Transparent;
+            cbx_genero.BorderColor = Color.DimGray;
             cbx_genero.BorderRadius = 5;
             cbx_genero.CustomizableEdges = customizableEdges1;
             cbx_genero.DrawMode = DrawMode.OwnerDrawFixed;
@@ -109,6 +110,7 @@
             // 
             // txt_nombre
             // 
+            txt_nombre.BorderColor = Color.DimGray;
             txt_nombre.BorderRadius = 5;
             txt_nombre.CustomizableEdges = customizableEdges3;
             txt_nombre.DefaultText = "";
@@ -131,6 +133,7 @@
             // 
             // txt_dni
             // 
+            txt_dni.BorderColor = Color.DimGray;
             txt_dni.BorderRadius = 5;
             txt_dni.CustomizableEdges = customizableEdges5;
             txt_dni.DefaultText = "";
@@ -153,6 +156,7 @@
             // 
             // txt_domicilio
             // 
+            txt_domicilio.BorderColor = Color.DimGray;
             txt_domicilio.BorderRadius = 5;
             txt_domicilio.CustomizableEdges = customizableEdges7;
             txt_domicilio.DefaultText = "";
@@ -175,6 +179,7 @@
             // 
             // txt_cp
             // 
+            txt_cp.BorderColor = Color.DimGray;
             txt_cp.BorderRadius = 5;
             txt_cp.CustomizableEdges = customizableEdges9;
             txt_cp.DefaultText = "";
@@ -197,6 +202,7 @@
             // 
             // txt_apellido
             // 
+            txt_apellido.BorderColor = Color.DimGray;
             txt_apellido.BorderRadius = 5;
             txt_apellido.CustomizableEdges = customizableEdges11;
             txt_apellido.DefaultText = "";
@@ -219,6 +225,7 @@
             // 
             // txt_celular
             // 
+            txt_celular.BorderColor = Color.DimGray;
             txt_celular.BorderRadius = 5;
             txt_celular.CustomizableEdges = customizableEdges13;
             txt_celular.DefaultText = "";
@@ -241,6 +248,7 @@
             // 
             // txt_legajo
             // 
+            txt_legajo.BorderColor = Color.DimGray;
             txt_legajo.BorderRadius = 5;
             txt_legajo.CustomizableEdges = customizableEdges15;
             txt_legajo.DefaultText = "";
@@ -263,6 +271,7 @@
             // 
             // txt_email
             // 
+            txt_email.BorderColor = Color.DimGray;
             txt_email.BorderRadius = 5;
             txt_email.CustomizableEdges = customizableEdges17;
             txt_email.DefaultText = "";

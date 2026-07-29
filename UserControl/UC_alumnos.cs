@@ -77,7 +77,7 @@ namespace SistemaSuperior
                         //Abrimos el formulario de detalle del alumno con los datos obtenidos
                         FormDetalleAlumno formDetalle2 = new FormDetalleAlumno(alumnoSeleccionado); 
 
-                        formDetalle2.alumnosModificados += ActualizarTablaAlumnos; //Asignamos el metodo para actualizar la tabla automaticamente
+                        formDetalle2.alumnosModificados += ActualizarTablaAlumnosAutomaticamente; //Asignamos el metodo para actualizar la tabla automaticamente
 
                         formDetalle2.Show(); //Mostramos el formulario
                     }
@@ -107,9 +107,17 @@ namespace SistemaSuperior
             }
         }
         //--------------------------------------------------------------------------------------
-        private void ActualizarTablaAlumnos()
+        private void ActualizarTablaAlumnosAutomaticamente()
         {
             dgv_alumnos.DataSource = gestorAlumnos.CargarGrillaAlumnos(); //Recargamos los alumnos en el DataGridView
+        }
+        //--------------------------------------------------------------------------------------
+        private void btn_imprimir_Click(object sender, EventArgs e)
+        {
+            DataTable datos = gestorAlumnos.CargarGrillaAlumnos();
+            if (datos.Columns.Contains("Id_alumno"))
+                datos.Columns.Remove("Id_alumno");
+            HelperImpresion.ImprimirListado(datos, "Listado de Alumnos");
         }
         //--------------------------------------------------------------------------------------
     }

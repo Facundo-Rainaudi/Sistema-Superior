@@ -34,7 +34,7 @@ namespace SistemaSuperior
             {
 
                 //MessageBox.Show("Inicio de sesión exitoso");
-                FormMenuPrincipal menuPrincipal = new FormMenuPrincipal();
+                FormMenuPrincipal menuPrincipal = new FormMenuPrincipal(usuario);
                 menuPrincipal.Show();
                 this.Hide(); // Ocultar el formulario de inicio de sesión
             }

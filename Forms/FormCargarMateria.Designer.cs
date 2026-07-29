@@ -49,11 +49,13 @@
             btn_guardar = new Guna.UI2.WinForms.Guna2Button();
             txt_nombre = new Guna.UI2.WinForms.Guna2TextBox();
             cbx_duracion = new Guna.UI2.WinForms.Guna2ComboBox();
+            cbx_docente = new Guna.UI2.WinForms.Guna2ComboBox();
             guna2HtmlLabel9 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2HtmlLabel8 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2HtmlLabel5 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2HtmlLabel4 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2HtmlLabel3 = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            guna2HtmlLabel2 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2HtmlLabel1 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2GroupBox1.SuspendLayout();
             SuspendLayout();
@@ -68,11 +70,13 @@
             guna2GroupBox1.Controls.Add(btn_guardar);
             guna2GroupBox1.Controls.Add(txt_nombre);
             guna2GroupBox1.Controls.Add(cbx_duracion);
+            guna2GroupBox1.Controls.Add(cbx_docente);
             guna2GroupBox1.Controls.Add(guna2HtmlLabel9);
             guna2GroupBox1.Controls.Add(guna2HtmlLabel8);
             guna2GroupBox1.Controls.Add(guna2HtmlLabel5);
             guna2GroupBox1.Controls.Add(guna2HtmlLabel4);
             guna2GroupBox1.Controls.Add(guna2HtmlLabel3);
+            guna2GroupBox1.Controls.Add(guna2HtmlLabel2);
             guna2GroupBox1.CustomBorderColor = Color.WhiteSmoke;
             guna2GroupBox1.CustomizableEdges = customizableEdges13;
             guna2GroupBox1.FillColor = Color.WhiteSmoke;
@@ -81,7 +85,7 @@
             guna2GroupBox1.Location = new Point(54, 65);
             guna2GroupBox1.Name = "guna2GroupBox1";
             guna2GroupBox1.ShadowDecoration.CustomizableEdges = customizableEdges14;
-            guna2GroupBox1.Size = new Size(610, 436);
+            guna2GroupBox1.Size = new Size(610, 460);
             guna2GroupBox1.TabIndex = 6;
             guna2GroupBox1.TextAlign = HorizontalAlignment.Center;
             // 
@@ -151,6 +155,7 @@
             cbx_carrera.ShadowDecoration.CustomizableEdges = customizableEdges6;
             cbx_carrera.Size = new Size(524, 36);
             cbx_carrera.TabIndex = 21;
+            cbx_carrera.SelectedIndexChanged += cbx_carrera_SelectedIndexChanged;
             // 
             // btn_guardar
             // 
@@ -163,7 +168,7 @@
             btn_guardar.FillColor = Color.FromArgb(40, 167, 69);
             btn_guardar.Font = new Font("Segoe UI", 9F);
             btn_guardar.ForeColor = Color.White;
-            btn_guardar.Location = new Point(237, 383);
+            btn_guardar.Location = new Point(237, 400);
             btn_guardar.Name = "btn_guardar";
             btn_guardar.ShadowDecoration.CustomizableEdges = customizableEdges8;
             btn_guardar.Size = new Size(128, 50);
@@ -217,6 +222,26 @@
             cbx_duracion.Size = new Size(174, 36);
             cbx_duracion.TabIndex = 5;
             // 
+            // cbx_docente
+            // 
+            cbx_docente.BackColor = Color.Transparent;
+            cbx_docente.BorderColor = Color.DimGray;
+            cbx_docente.BorderRadius = 5;
+            cbx_docente.CustomizableEdges = customizableEdges11;
+            cbx_docente.DrawMode = DrawMode.OwnerDrawFixed;
+            cbx_docente.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbx_docente.FillColor = Color.WhiteSmoke;
+            cbx_docente.FocusedColor = Color.FromArgb(94, 148, 255);
+            cbx_docente.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
+            cbx_docente.Font = new Font("Segoe UI", 10F);
+            cbx_docente.ForeColor = Color.Black;
+            cbx_docente.ItemHeight = 30;
+            cbx_docente.Location = new Point(40, 340);
+            cbx_docente.Name = "cbx_docente";
+            cbx_docente.ShadowDecoration.CustomizableEdges = customizableEdges12;
+            cbx_docente.Size = new Size(524, 36);
+            cbx_docente.TabIndex = 24;
+            // 
             // guna2HtmlLabel9
             // 
             guna2HtmlLabel9.BackColor = Color.Transparent;
@@ -262,6 +287,15 @@
             guna2HtmlLabel3.TabIndex = 5;
             guna2HtmlLabel3.Text = "Código";
             // 
+            // guna2HtmlLabel2
+            // 
+            guna2HtmlLabel2.BackColor = Color.Transparent;
+            guna2HtmlLabel2.Location = new Point(250, 309);
+            guna2HtmlLabel2.Name = "guna2HtmlLabel2";
+            guna2HtmlLabel2.Size = new Size(110, 22);
+            guna2HtmlLabel2.TabIndex = 25;
+            guna2HtmlLabel2.Text = "Docente Titular";
+            // 
             // guna2HtmlLabel1
             // 
             guna2HtmlLabel1.BackColor = Color.Transparent;
@@ -276,7 +310,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(718, 513);
+            ClientSize = new Size(718, 540);
             Controls.Add(guna2GroupBox1);
             Controls.Add(guna2HtmlLabel1);
             Name = "FormCargarMateria";
@@ -293,29 +327,18 @@
 
         private Guna.UI2.WinForms.Guna2GroupBox guna2GroupBox1;
         private Guna.UI2.WinForms.Guna2Button btn_guardar;
-        private Guna.UI2.WinForms.Guna2DateTimePicker dtp_ingreso;
-        private Guna.UI2.WinForms.Guna2TextBox txt_email;
-        private Guna.UI2.WinForms.Guna2TextBox txt_legajo;
-        private Guna.UI2.WinForms.Guna2TextBox txt_celular;
-        private Guna.UI2.WinForms.Guna2TextBox txt_apellido;
-        private Guna.UI2.WinForms.Guna2TextBox txt_cp;
-        private Guna.UI2.WinForms.Guna2TextBox txt_domicilio;
-        private Guna.UI2.WinForms.Guna2TextBox txt_dni;
         private Guna.UI2.WinForms.Guna2TextBox txt_nombre;
         private Guna.UI2.WinForms.Guna2ComboBox cbx_duracion;
-        private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel12;
-        private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel11;
-        private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel10;
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel9;
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel8;
-        private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel7;
-        private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel6;
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel5;
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel4;
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel3;
+        private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel2;
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel1;
         private Guna.UI2.WinForms.Guna2ComboBox cbx_carrera;
         private Guna.UI2.WinForms.Guna2ComboBox cbx_anio;
+        private Guna.UI2.WinForms.Guna2ComboBox cbx_docente;
         private Guna.UI2.WinForms.Guna2TextBox txt_codigo;
     }
 }

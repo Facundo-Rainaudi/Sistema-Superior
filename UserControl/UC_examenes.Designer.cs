@@ -40,6 +40,7 @@
             guna2HtmlLabel2 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             txt_buscarExamen = new Guna.UI2.WinForms.Guna2TextBox();
             btn_agregarExamen = new Guna.UI2.WinForms.Guna2Button();
+            btn_imprimir = new Guna.UI2.WinForms.Guna2Button();
             ((System.ComponentModel.ISupportInitialize)dgv_examenes).BeginInit();
             SuspendLayout();
             // 
@@ -94,6 +95,7 @@
             dgv_examenes.ThemeStyle.RowsStyle.Height = 29;
             dgv_examenes.ThemeStyle.RowsStyle.SelectionBackColor = Color.FromArgb(231, 229, 255);
             dgv_examenes.ThemeStyle.RowsStyle.SelectionForeColor = Color.FromArgb(71, 69, 94);
+            dgv_examenes.CellDoubleClick += dgv_examenes_CellDoubleClick;
             // 
             // guna2HtmlLabel2
             // 
@@ -121,15 +123,16 @@
             txt_buscarExamen.ForeColor = Color.DimGray;
             txt_buscarExamen.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
             txt_buscarExamen.IconLeft = (Image)resources.GetObject("txt_buscarExamen.IconLeft");
-            txt_buscarExamen.Location = new Point(236, 61);
+            txt_buscarExamen.Location = new Point(227, 61);
             txt_buscarExamen.Margin = new Padding(3, 4, 3, 4);
             txt_buscarExamen.Name = "txt_buscarExamen";
             txt_buscarExamen.PlaceholderForeColor = Color.DimGray;
             txt_buscarExamen.PlaceholderText = "Buscar exámen";
             txt_buscarExamen.SelectedText = "";
             txt_buscarExamen.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            txt_buscarExamen.Size = new Size(520, 52);
+            txt_buscarExamen.Size = new Size(479, 52);
             txt_buscarExamen.TabIndex = 23;
+            txt_buscarExamen.TextChanged += txt_buscarExamen_TextChanged;
             // 
             // btn_agregarExamen
             // 
@@ -142,7 +145,7 @@
             btn_agregarExamen.FillColor = Color.RoyalBlue;
             btn_agregarExamen.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btn_agregarExamen.ForeColor = Color.White;
-            btn_agregarExamen.Location = new Point(792, 61);
+            btn_agregarExamen.Location = new Point(825, 61);
             btn_agregarExamen.Name = "btn_agregarExamen";
             btn_agregarExamen.ShadowDecoration.CustomizableEdges = customizableEdges4;
             btn_agregarExamen.Size = new Size(161, 52);
@@ -150,16 +153,38 @@
             btn_agregarExamen.Text = "Agregar Exámen";
             btn_agregarExamen.Click += btn_agregarExamen_Click;
             // 
+            // btn_imprimir
+            // 
+            btn_imprimir.BorderRadius = 5;
+            btn_imprimir.CustomizableEdges = customizableEdges3;
+            btn_imprimir.DisabledState.BorderColor = Color.DarkGray;
+            btn_imprimir.DisabledState.CustomBorderColor = Color.DarkGray;
+            btn_imprimir.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            btn_imprimir.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            btn_imprimir.FillColor = Color.RoyalBlue;
+            btn_imprimir.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btn_imprimir.ForeColor = Color.White;
+            btn_imprimir.Location = new Point(712, 61);
+            btn_imprimir.Name = "btn_imprimir";
+            btn_imprimir.ShadowDecoration.CustomizableEdges = customizableEdges4;
+            btn_imprimir.Size = new Size(107, 52);
+            btn_imprimir.TabIndex = 27;
+            btn_imprimir.Text = "Imprimir";
+            btn_imprimir.Click += btn_imprimir_Click;
+            // 
             // UC_examenes
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.White;
+            Controls.Add(btn_imprimir);
             Controls.Add(btn_agregarExamen);
             Controls.Add(dgv_examenes);
             Controls.Add(guna2HtmlLabel2);
             Controls.Add(txt_buscarExamen);
             Name = "UC_examenes";
             Size = new Size(1007, 661);
+            Load += UC_examenes_Load;
             ((System.ComponentModel.ISupportInitialize)dgv_examenes).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -170,5 +195,6 @@
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel2;
         private Guna.UI2.WinForms.Guna2TextBox txt_buscarExamen;
         private Guna.UI2.WinForms.Guna2Button btn_agregarExamen;
+        private Guna.UI2.WinForms.Guna2Button btn_imprimir;
     }
 }
